@@ -1,29 +1,19 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Customer</title>
-</head>
-<body>
-    <h2>Add New Customer</h2>
-    <form action="customer" method="post">
-        <label>Account No:</label>
-        <input type="text" name="accountNo" required><br><br>
-
-        <label>Name:</label>
-        <input type="text" name="name" required><br><br>
-
-        <label>Address:</label>
-        <textarea name="address"></textarea><br><br>
-
-        <label>Phone:</label>
-        <input type="text" name="phone"><br><br>
-
-        <label>Units:</label>
-        <input type="number" name="units" value="0"><br><br>
-
-        <input type="submit" value="Add Customer">
-    </form>
-</body>
-</html>
+<%@ include file="/header.jsp" %>
+<jsp:include page="/flash.jsp"/>
+<div class="card">
+  <h2>Add Customer</h2>
+  <form method="post" action="${pageContext.request.contextPath}/customers/add" class="form">
+    <div class="form-row">
+      <div><label>Account No</label><input type="text" name="accountNo" required /></div>
+      <div><label>Name</label><input type="text" name="name" required /></div>
+    </div>
+    <div class="form-row">
+      <div><label>Address</label><input type="text" name="address" /></div>
+      <div><label>Phone</label><input type="text" name="phone" /></div>
+    </div>
+    <div><label>Units</label><input type="number" name="units" min="0" step="1" value="0" /></div>
+    <button class="btn primary">Create</button>
+    <a href="${pageContext.request.contextPath}/viewCustomers.jsp" class="btn">Cancel</a>
+  </form>
+</div>
+<%@ include file="/footer.jsp" %>

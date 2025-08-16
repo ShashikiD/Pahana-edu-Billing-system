@@ -1,47 +1,38 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<%@ page import="java.util.List" %>
-<%@ page import="com.pahanabilling.model.Customer" %>
-<%
-    List<Customer> customers = (List<Customer>) request.getAttribute("customers");
-    if (customers == null) {
-        response.sendRedirect("customer");
-        return;
-    }
-%>
+<%@ include file="/header.jsp" %>
+<jsp:include page="/flash.jsp"/>
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <h2 style="margin:0">Customers</h2>
+    <a href="${pageContext.request.contextPath}/addCustomer.jsp" class="btn primary">Add Customer</a>
+  </div>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Customer List</title>
-</head>
-<body>
-    <h2>Customer Accounts</h2>
-    <table border="1">
-        <tr>
-            <th>ID</th>
-            <th>Account No</th>
-            <th>Name</th>
-            <th>Address</th>
-            <th>Phone</th>
-            <th>Units</th>
-        </tr>
-        <%
-            for (Customer c : customers) {
-        %>
-        <tr>
-            <td><%= c.getCustomerId() %></td>
-            <td><%= c.getAccountNo() %></td>
-            <td><%= c.getName() %></td>
-            <td><%= c.getAddress() %></td>
-            <td><%= c.getPhone() %></td>
-            <td><%= c.getUnits() %></td>
-        </tr>
-        <%
-            }
-        %>
-    </table><br>
-    <a href="addCustomer.jsp">➕ Add New Customer</a>
-    
-</body>
-</html>
+  <c:choose>
+    <c:when test="${empty customers}"><div class="table-empty">No customers found.</div></c:when>
+    <c:otherwise>
+      <table class="table">
+        <thead>
+          <tr><th>ID</th><th>Account</th><th>Name</th><th>Phone</th><th>Units</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <c:forEach var="c" items="${customers}">
+            <tr>
+              <td>${c.customerId}</td>
+              <td>${c.accountNumber}</td>
+              <td>${c.fullName}</td>
+              <td>${c.phoneNumber}</td>
+              <td>${c.unitsConsumed}</td>
+              <td class="table-actions">
+                <a class="btn" href="${pageContext.request.contextPath}/customers/edit?accountNo=${c.accountNumber}">Edit</a>
+                <form method="post" action="${pageContext.request.contextPath}/customers/delete" onsubmit="return confirm('Delete this customer?')">
+                  <input type="hidden" name="accountNo" value="${c.accountNumber}">
+                  <button class="btn danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          </c:forEach>
+        </tbody>
+      </table>
+    </c:otherwise>
+  </c:choose>
+</div>
+<%@ include file="/footer.jsp" %>

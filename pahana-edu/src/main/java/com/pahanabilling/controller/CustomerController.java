@@ -1,7 +1,8 @@
 package com.pahanabilling.controller;
 
-import com.pahanabilling.dao.CustomerDAO;
 import com.pahanabilling.model.Customer;
+import com.pahanabilling.service.CustomerService;
+import com.pahanabilling.service.impl.CustomerServiceImpl;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -9,42 +10,17 @@ import javax.servlet.http.*;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/customer")
+@WebServlet("/customers")
 public class CustomerController extends HttpServlet {
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        String accountNo = request.getParameter("accountNo");
-        String name = request.getParameter("name");
-        String address = request.getParameter("address");
-        String phone = request.getParameter("phone");
-        int units = Integer.parseInt(request.getParameter("units"));
+    private final CustomerService customerService = new CustomerServiceImpl();
 
-        Customer c = new Customer();
-        c.setAccountNo(accountNo);
-        c.setName(name);
-        c.setAddress(address);
-        c.setPhone(phone);
-        c.setUnits(units);
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String q = req.getParameter("q");
+        List<Customer> customers = customerService.listAll();
+        req.setAttribute("customers", customers);
+        req.getRequestDispatcher("/viewCustomers.jsp").forward(req, resp);
 
-        try {
-            CustomerDAO.insertCustomer(c);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
 
-        response.sendRedirect("viewCustomers.jsp");
-    }
-
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        try {
-            List<Customer> customerList = CustomerDAO.getAllCustomers();
-            request.setAttribute("customers", customerList);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        request.getRequestDispatcher("viewCustomers.jsp").forward(request, response);
     }
 }
-
