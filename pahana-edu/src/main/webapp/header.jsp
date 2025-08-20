@@ -17,6 +17,8 @@
 <a href="<c:url value='/items'/>">Items</a>
 <a href="<c:url value='/billing'/>">Billing</a>
 <a href="<c:url value='/bills'/>">Bills</a>
+<!-- NEW: Help link (points to a simple JSP page) -->
+    <a href="<c:url value='/help.jsp'/>">Help</a>
 
   <form action="${pageContext.request.contextPath}/logout" method="post" style="display:inline;">
     <button class="btn link" type="submit">Logout</button>

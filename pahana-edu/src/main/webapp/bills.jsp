@@ -18,3 +18,4 @@
   </c:choose>
 </div>
 <%@ include file="/footer.jsp" %>
+
